@@ -1,6 +1,24 @@
+
 import React from 'react';
 
-export type SubjectKey = 'cs' | 'math' | 'bio' | 'physics' | 'humanities' | 'chemistry';
+export type SubjectKey = 
+    | 'cs' 
+    | 'math' 
+    | 'bio' 
+    | 'physics' 
+    | 'chemistry' 
+    | 'humanities'
+    | 'arab'
+    | 'literature'
+    | 'hebrew'
+    | 'geography'
+    | 'history'
+    | 'cinema'
+    | 'philosophy'
+    | 'art'
+    | 'communication'
+    | 'civics'
+    | 'social';
 
 export interface SubjectData {
     title: string;

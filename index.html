@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="he" dir="rtl" class="scroll-smooth">
 <head>
@@ -24,6 +25,12 @@
       @keyframes scroll {
           0% { transform: translateX(0); }
           100% { transform: translateX(50%); } 
+      }
+
+      /* Twinkle Animation for background stars */
+      @keyframes twinkle {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.3; transform: scale(0.8); }
       }
 
       .animate-float {
