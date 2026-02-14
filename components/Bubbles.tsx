@@ -8,102 +8,102 @@ interface BubblesProps {
     selectedSubject?: SubjectKey | null;
 }
 
-interface BubbleConfig {
-    key: SubjectKey;
-    left: number; // percentage
-    top: number; // percentage
-    sizeClass: string;
-    delay: string;
-}
-
-// Optimized Layout: Concentric circles with uniform spacing to prevent overlap
-const BUBBLE_LAYOUT: BubbleConfig[] = [
-    // --- Center (Core) ---
-    { key: 'cs', left: 50, top: 50, sizeClass: 'w-32 h-32 md:w-48 md:h-48', delay: '0s' },
-
-    // --- Inner Cross (Immediate Neighbors) ---
-    { key: 'math', left: 50, top: 29, sizeClass: 'w-24 h-24 md:w-36 md:h-36', delay: '0.1s' },
-    { key: 'physics', left: 71, top: 50, sizeClass: 'w-24 h-24 md:w-36 md:h-36', delay: '0.2s' },
-    { key: 'bio', left: 50, top: 71, sizeClass: 'w-24 h-24 md:w-36 md:h-36', delay: '0.3s' },
-    { key: 'chemistry', left: 29, top: 50, sizeClass: 'w-24 h-24 md:w-36 md:h-36', delay: '0.4s' },
-
-    // --- Inner Diagonals (Interstitials) ---
-    { key: 'arab', left: 64, top: 36, sizeClass: 'w-22 h-22 md:w-32 md:h-32', delay: '0.5s' },
-    { key: 'cinema', left: 64, top: 64, sizeClass: 'w-22 h-22 md:w-32 md:h-32', delay: '0.6s' },
-    { key: 'communication', left: 36, top: 64, sizeClass: 'w-22 h-22 md:w-32 md:h-32', delay: '0.7s' },
-    { key: 'social', left: 36, top: 36, sizeClass: 'w-22 h-22 md:w-32 md:h-32', delay: '0.8s' },
-
-    // --- Outer Ring (Periphery) ---
-    { key: 'humanities', left: 50, top: 12, sizeClass: 'w-20 h-20 md:w-28 md:h-28', delay: '0.9s' }, // Top
-    { key: 'history', left: 78, top: 23, sizeClass: 'w-20 h-20 md:w-28 md:h-28', delay: '1.0s' }, // Top-Right
-    { key: 'literature', left: 88, top: 50, sizeClass: 'w-20 h-20 md:w-28 md:h-28', delay: '1.1s' }, // Right
-    { key: 'hebrew', left: 78, top: 77, sizeClass: 'w-20 h-20 md:w-28 md:h-28', delay: '1.2s' }, // Bottom-Right
-    { key: 'geography', left: 50, top: 88, sizeClass: 'w-20 h-20 md:w-28 md:h-28', delay: '1.3s' }, // Bottom
-    { key: 'philosophy', left: 22, top: 77, sizeClass: 'w-20 h-20 md:w-28 md:h-28', delay: '1.4s' }, // Bottom-Left
-    { key: 'art', left: 12, top: 50, sizeClass: 'w-20 h-20 md:w-28 md:h-28', delay: '1.5s' }, // Left
-    { key: 'civics', left: 22, top: 23, sizeClass: 'w-20 h-20 md:w-28 md:h-28', delay: '1.6s' }, // Top-Left
-];
-
-const Bubble: React.FC<{ 
+const SubjectCard: React.FC<{ 
     subjectKey: SubjectKey; 
     onClick: () => void; 
-    className?: string; 
-    style?: React.CSSProperties;
-    delay: string; 
     isSelected: boolean;
-}> = ({ subjectKey, onClick, className, style, delay, isSelected }) => {
+    index: number;
+}> = ({ subjectKey, onClick, isSelected, index }) => {
     const subject = SUBJECTS[subjectKey];
+    const glowHex = subject.glowHex || '#ffffff';
 
     return (
         <button 
             onClick={onClick}
             className={`
-                absolute bubble rounded-full flex flex-col items-center justify-center text-center p-2 md:p-4
-                group backdrop-blur-md 
-                transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)]
-                animate-float cursor-pointer z-20
+                relative aspect-square rounded-2xl flex flex-col items-center justify-center text-center p-3 md:p-4
+                group backdrop-blur-md transition-all duration-500 cursor-pointer
+                bg-[#0f172a]/40 border-2
                 ${isSelected 
-                    ? 'bg-white/20 border-2 border-indigo-500 shadow-[0_0_40px_rgba(99,102,241,0.6)] scale-110 text-white z-50' 
-                    : 'bg-white/5 border border-white/10 hover:text-white hover:bg-white/10 hover:border-white/20 hover:scale-110 hover:shadow-[0_20px_50px_rgba(8,112,184,0.3)]'}
-                ${className}
+                    ? `scale-105 bg-white/10 z-20 border-white/40` 
+                    : `border-white/5 hover:border-white/20 hover:scale-[1.03] hover:bg-[#1e293b]/60`}
             `}
-            style={{ animationDelay: delay, ...style }}
+            style={{ 
+                animationDelay: `${index * 0.05}s`,
+                boxShadow: isSelected ? `0 0 20px ${glowHex}33` : 'none'
+            }}
         >
-            <div className={`h-8 w-8 md:h-12 md:w-12 mb-1 md:mb-3 transition-transform duration-300 ${isSelected ? 'scale-110' : 'group-hover:scale-110'} ${subject.color}`}>
+            {/* Halo Effect - Colored glow around the square */}
+            <div 
+                className={`
+                    absolute -inset-[1px] rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-sm
+                    ${isSelected ? 'opacity-100' : ''}
+                `}
+                style={{ backgroundColor: `${glowHex}15` }}
+            ></div>
+
+            {/* Icon with subject color and glow - Smaller for 5-per-row layout */}
+            <div 
+                className={`
+                    w-8 h-8 md:w-10 md:h-10 mb-2 md:mb-3 transition-all duration-500
+                    ${isSelected ? 'scale-110 rotate-3' : 'group-hover:scale-110 group-hover:-rotate-3'}
+                    ${subject.color}
+                `}
+                style={{ filter: `drop-shadow(0 0 6px ${glowHex}88)` }}
+            >
                 {subject.icon}
             </div>
-            <span className="font-bold text-sm md:text-base lg:text-lg leading-tight whitespace-pre-wrap">{subject.title}</span>
+
+            {/* Title - Smaller font for 5-per-row layout */}
+            <h3 className={`
+                font-bold text-sm md:text-base lg:text-lg leading-tight transition-colors duration-300
+                ${isSelected ? 'text-white' : 'text-gray-200 group-hover:text-white'}
+            `}>
+                {subject.title}
+            </h3>
+            
+            {/* Bottom Glow Bar */}
+            <div 
+                className={`
+                    absolute bottom-0 left-1/2 -translate-x-1/2 w-1/4 h-0.5 rounded-full transition-all duration-500
+                    ${isSelected ? `w-1/2 opacity-100` : `opacity-0 group-hover:opacity-100`}
+                `}
+                style={{ backgroundColor: glowHex }}
+            ></div>
         </button>
     );
 };
 
 export const Bubbles: React.FC<BubblesProps> = ({ onBubbleClick, selectedSubject }) => {
+    const keys = Object.keys(SUBJECTS) as SubjectKey[];
+
     return (
-        <div className="relative w-full max-w-7xl h-[700px] md:h-[900px] flex justify-center items-center perspective-[1000px] mx-auto overflow-visible mt-8">
-            
-            <div className="absolute -top-10 left-1/2 -translate-x-1/2 z-0 w-full text-center pointer-events-none">
-                 <div className="text-2xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-300 to-white animate-pulse drop-shadow-[0_0_15px_rgba(34,211,238,0.3)] mb-2">
-                    לחצו על המקצועות למידע נוסף
-                 </div>
-                 <div className="text-gray-400 text-sm md:text-lg">גלו את עולם האפשרויות שלכם</div>
+        <div className="w-full max-w-6xl mx-auto px-4 mt-16 relative">
+            {/* Section Heading */}
+            <div className="text-center mb-10">
+                 <h2 className="text-3xl md:text-5xl font-black text-white mb-4">
+                    בחרו את <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-500">מסלול ההצלחה</span> שלכם
+                 </h2>
+                 <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto">
+                    לחצו על מקצוע כדי לראות את הקורסים הנדרשים ואת היתרונות שתקבלו
+                 </p>
             </div>
 
-            {BUBBLE_LAYOUT.map((config) => (
-                <Bubble
-                    key={config.key}
-                    subjectKey={config.key}
-                    onClick={() => onBubbleClick(config.key)}
-                    className={config.sizeClass}
-                    delay={config.delay}
-                    isSelected={selectedSubject === config.key}
-                    style={{
-                        left: `${config.left}%`,
-                        top: `${config.top}%`,
-                        transform: 'translate(-50%, -50%)' // Centers the bubble on the coordinate
-                    }}
-                />
-            ))}
+            {/* Grid Layout - Forced 5 columns on LG/XL screens */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-5">
+                {keys.map((key, index) => (
+                    <SubjectCard
+                        key={key}
+                        subjectKey={key}
+                        onClick={() => onBubbleClick(key)}
+                        isSelected={selectedSubject === key}
+                        index={index}
+                    />
+                ))}
+            </div>
 
+            {/* Background Decorative Element */}
+            <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-indigo-500/5 blur-[100px] rounded-full pointer-events-none"></div>
         </div>
     );
 };

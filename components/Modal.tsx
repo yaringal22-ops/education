@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react';
 import { X, BookOpen, Trophy } from 'lucide-react';
 import { SubjectData } from '../types';
@@ -65,15 +66,15 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, data }) => {
                     </p>
                 </div>
 
-                {/* Sub Topics Grid */}
+                {/* Courses List (Formerly Study Options) */}
                 <div className="mb-8">
                     <div className="flex items-center gap-2 mb-4 text-white font-bold text-lg">
                         <BookOpen className="w-5 h-5 text-cyan-400" />
-                        אפשרויות לימוד
+                        קורסים
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {data.subTopics?.map((topic, index) => (
-                            <div key={index} className="bg-[#1e293b] p-4 rounded-xl border border-white/5 text-gray-300 text-center hover:bg-[#253045] transition-colors cursor-default">
+                            <div key={index} className="bg-[#1e293b] p-4 rounded-xl border border-white/5 text-gray-300 text-center hover:bg-[#253045] transition-colors cursor-default text-sm">
                                 {topic}
                             </div>
                         ))}
@@ -90,7 +91,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, data }) => {
                         {data.benefits?.map((benefit, index) => (
                             <div key={index} className="flex items-center gap-3 text-gray-300">
                                 <div className="w-2 h-2 rounded-full bg-cyan-400 shrink-0"></div>
-                                <span>{benefit}</span>
+                                <span className="text-sm md:text-base">{benefit}</span>
                             </div>
                         ))}
                     </div>
@@ -104,7 +105,7 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, data }) => {
                     }}
                     className="w-full bg-teal-500 hover:bg-teal-600 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-teal-500/20 active:scale-[0.98] flex items-center justify-center gap-2"
                 >
-                    <div className="w-6 h-6">{/* Graduation Cap Icon could go here */}🎓</div>
+                    <div className="w-6 h-6">🎓</div>
                     רוצה ללמוד {data.title}? צרו קשר
                 </button>
             </div>
