@@ -18,13 +18,15 @@ export type SubjectKey =
     | 'art'
     | 'communication'
     | 'civics'
-    | 'social';
+    | 'social'
+    | 'music';
 
 export interface SubjectData {
     title: string;
     desc: string;
     icon: React.ReactNode;
     color: string;
+    glowHex?: string; // Adding explicit glow color
     subTopics?: string[];
     benefits?: string[];
 }

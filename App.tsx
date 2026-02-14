@@ -119,13 +119,13 @@ const App: React.FC = () => {
             <Marquee />
         </div>
 
-        {/* Bubbles Section */}
+        {/* Why Us Features (Swapped to be before Bubbles) */}
+        <WhyUs />
+
+        {/* Subjects Section (Now a Grid of Squares) */}
         <div id="subjects-section" className="w-full scroll-mt-20">
             <Bubbles onBubbleClick={handleOpenModal} selectedSubject={selectedSubject} />
         </div>
-
-        {/* Why Us Features */}
-        <WhyUs />
 
         {/* Testimonials */}
         <Testimonials />
